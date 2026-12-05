@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 <div id="hud" hidden>
 <div id="goals" class="card"><h2 id="gh">Today's plan <span id="gc">0/5</span></h2><ul id="gl"></ul></div>
-<div id="right"><canvas id="map" width="264" height="264"></canvas><div class="pill" id="cash">$40.00</div><div class="pill" id="wpill">Water off</div><div class="pill" id="busy">Crowd: normal</div><button class="pill" id="park" style="color:#fff;background:#2f9e5a">Park open</button><label class="pill" id="musPick" style="cursor:pointer;color:var(--ink)">Pick my music<input type="file" id="musFile" accept="audio/*" multiple hidden></label><a class="pill" id="ytBtn" href="https://open.spotify.com" target="_blank" rel="noopener" style="color:#fff;background:#1db954;text-decoration:none">Open Spotify</a><button class="pill" id="musBtn" style="color:var(--ink)">Music: none</button><button class="pill" id="musNext" style="color:var(--ink)" hidden>Next song</button><div class="pill" id="musVolW" style="color:var(--ink)" hidden>Vol <input type="range" id="musVol" min="0" max="1" step=".05" value=".6" style="width:90px;margin-left:8px"></div><button class="pill" id="wOn" style="color:var(--ink)">Waves run: until I stop</button><button class="pill" id="wOff" style="color:var(--ink)">Then rest: stay off</button><button class="pill" id="bkt" style="color:var(--ink)">Bucket off</button><button class="pill" id="snd" style="color:var(--ink)">Sound on</button></div>
+<div id="right"><canvas id="map" width="264" height="264"></canvas><div class="pill" id="cash">$40.00</div><div class="pill" id="wpill">Water off</div><div class="pill" id="busy">Crowd: normal</div><button class="pill" id="park" style="color:#fff;background:#2f9e5a">Park open</button><label class="pill" id="musPick" style="cursor:pointer;color:var(--ink)">Pick my music<input type="file" id="musFile" accept="audio/*" multiple hidden></label><a class="pill" id="ytBtn" href="https://open.spotify.com" target="_blank" rel="noopener" style="color:#fff;background:#1db954;text-decoration:none">Open Spotify</a><button class="pill" id="musBtn" style="color:var(--ink)">Music: none</button><button class="pill" id="musNext" style="color:var(--ink)" hidden>Next song</button><div class="pill" id="musVolW" style="color:var(--ink)" hidden>Vol <input type="range" id="musVol" min="0" max="1" step=".05" value=".6" style="width:90px;margin-left:8px"></div><button class="pill" id="unstick" style="color:var(--ink)">Stuck? Back to entrance</button><button class="pill" id="wOn" style="color:var(--ink)">Waves run: until I stop</button><button class="pill" id="wOff" style="color:var(--ink)">Then rest: stay off</button><button class="pill" id="bkt" style="color:var(--ink)">Bucket off</button><button class="pill" id="snd" style="color:var(--ink)">Sound on</button></div>
 <div id="toast" class="card"></div>
 <div id="prompt" class="card"></div>
 <div id="jhint">Move</div>
@@ -1019,6 +1019,7 @@ function setWater(k,on){if(S.water[k]===on)return;S.water[k]=on;tone([on?660:440
 $('allOn').onclick=()=>{pumpRumble();SW.forEach(([k])=>S.water[k]=true);setBucket(true);renderSw();updWater();toast('All the water is on! Go have fun!');closeModals();};
 $('allOff').onclick=()=>{SW.forEach(([k])=>S.water[k]=false);setBucket(false);renderSw();updWater();toast('All the water is off');};
 function setBucket(on){S.bucketOn=on;const b=$('bkt');b.textContent=on?'Bucket on':'Bucket off';b.style.background=on?'var(--aqua)':'';b.style.color=on?'#fff':'var(--ink)';}
+$('unstick').onclick=()=>{P.ride=null;P.x=0;P.z=70;P.y=0;P.vy=0;P.push.set(0,0,0);P.grounded=true;P.swim=false;if(typeof setMat==='function')setMat(char,false);toast('Back at the entrance!',1800);};
 $('bkt').onclick=()=>{setBucket(!S.bucketOn);};
 // music: pick your own songs and play them through the park
 const MUS={list:[],i:0,on:false,src:null,gain:null,off:0,t0:0,vol:.6};
@@ -1165,7 +1166,7 @@ function updSound(dt){if(!SND)return;const W=S.water;
 /* ---------- player movement ---------- */
 function hitSolid(x,z,y){const r=.35;for(const s of solids)if(x+r>s.x0&&x-r<s.x1&&z+r>s.z0&&z-r<s.z1&&y+1.7>s.y0&&y+.35<s.y1)return s;return null;}
 function tryMove(nx,nz){nx=clamp(nx,-140,176);nz=clamp(nz,-140,150);
- const s=hitSolid(nx,nz,P.y);if(s){if(s===gateCol)hint('Check in at the ticket window first (left side)');return;}
+ const s=hitSolid(nx,nz,P.y);if(s&&!hitSolid(P.x,P.z,P.y)){if(s===gateCol)hint('Check in at the ticket window first (left side)');return;}
  const g=groundAt(nx,nz,P.y),c=groundAt(P.x,P.z,P.y);
  if(g.blk)return;
  if(g.h>P.y+.65&&!(c.pool&&!g.pool&&g.h-P.y<1.9))return;
