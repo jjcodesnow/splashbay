@@ -819,7 +819,7 @@ const RACER={};{const base=[new V3(90,13,-56),new V3(84,12.3,-56),new V3(76,11.2
  for(let ln=0;ln<6;ln++){const off=(ln-2.5)*1.06,pts=[];for(let k=0;k<=NS;k++){const t=k/NS,p=bc.getPointAt(t),T=bc.getTangentAt(t),sd=new V3().crossVectors(T,UP).normalize();pts.push([p.x+sd.x*off,p.y,p.z+sd.z*off]);}
   RACER.lanes.push(SLIDES.length);SLIDES.push({n:'Rainbow Racer',c:cols[ln],r:.5,pts,racer:true});}}
 // the two big slides from the photo: a red tube with two stacked loops into a giant curved wall, and a long purple tube with big coils
-const WALL={x:140,R:12,z0:-27,z1:-12,up:-17.5,dn:-22,top:72};
+const WALL={x:140,R:12,z0:-27,z1:-12,up:-17.5,dn:-22,top:84};
 {const w=WALL,A=[[118.8,15.4,-16.2],[121.6,15.1,-16.4],[124.5,14.5,-17.2]];
  {const cx=124.5,cz=-22.2,R=5,N=22;for(let k=1;k<=N;k++){const th=PI/2-k/N*4*PI;A.push([cx+R*Math.cos(th),14.5-k/N*7.2,cz+R*Math.sin(th)]);}}
  A.push([128.5,6.2,-17.2],[132.5,4.8,-17.4],[136,3.0,-17.5]);const i1=A.length;A.push([139,1.2,-17.5]);
@@ -832,7 +832,7 @@ const WALL={x:140,R:12,z0:-27,z1:-12,up:-17.5,dn:-22,top:72};
  const B=[[118.8,17.0,-9.2],[124,16.8,-9.0],[130,16.4,-8.7],[136,16.1,-8.5]];
  {const cx=136,cz=-2.0,N=80;for(let k=1;k<=N;k++){const th=-PI/2+k/N*4*PI;B.push([cx+14*Math.cos(th),16.1-k/N*10,cz+6.5*Math.sin(th)]);}}
  B.push([141,5.6,-8.5],[146,4.6,-8.5],[150,3.2,-8.5],[153.4,2.2,-8.5]);
- SLIDES.push({n:'Red Boomerang',c:0xc0301c,r:.4,vr:2.2,pts:A,extra:true,at:[117.4,15,-16.2],raft:'raft4',drop:.67,wall:true,nosupX:139.5,segs:[[0,i1,'tube'],[i2,i3,'open'],[i3,A.length-1,'tube']]});
+ SLIDES.push({n:'Red Boomerang',c:0xc0301c,r:.4,vr:2.2,pts:A,extra:true,at:[117.4,15,-16.2],raft:'raft4',drop:.67,wall:true,nosupX:139.5,segs:[[0,i1,'tube'],[i3,A.length-1,'tube']]});
  SLIDES.push({n:'Purple Cyclone',c:0x6c2fb8,r:1.9,pts:B,tube:true,extra:true,raft:'round',drop:.67,at:[117.4,15,-9.2]});}
 const mSWk=mSW.clone();
 const samples=[];
@@ -974,19 +974,28 @@ function switchback(o){const mC=M({color:0xc4bfb4,map:tConcrete,roughness:.95}),
  sign('BIG SLIDE STAIRS ▲',3.4,.55,106.4,2.4,-13.4,0,'#c42b1e','#ffffff');
  sign('RED BOOMERANG',4.2,.7,113.5,16.5,-22.3,0,'#c42b1e','#ffffff');sign('PURPLE CYCLONE',4.2,.7,113.5,16.5,-5.7,PI,'#7a35c8','#ffffff');
  for(const[x,z]of[[119,-18.4],[119,-14],[119,-11],[119,-7.4]])pipe([x,15,z],[x,15.9,z],.06,gm);}
-/* ---------- the giant curved wall of the Red Boomerang ---------- */
-{const w=WALL,NF=26,NZ=18,maxF=w.top*PI/180,pos=[],col=[],ix=[];
- const yl=[.94,.7,.0],rd=[.88,.27,.16],ro=[.95,.45,.2];
- for(let i=0;i<=NF;i++){const f=maxF*i/NF,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));for(let j=0;j<=NZ;j++){const z=w.z0+(w.z1-w.z0)*j/NZ;pos.push(x,y,z);
-   const edge=Math.min(z-w.z0,w.z1-z)<1.3,top=i>=NF-1,c=(edge||top)?yl:(Math.abs(Math.sin(j*1.7+i*.6))>.8?ro:rd);col.push(c[0],c[1],c[2]);}}
- for(let i=0;i<NF;i++)for(let j=0;j<NZ;j++){const a=i*(NZ+1)+j,b=a+NZ+1;ix.push(a,b,a+1,b,b+1,a+1);}
+/* ---------- the giant curved wall of the Red Boomerang (like the photo: smooth red face, thick yellow rim, wide yellow-sided trough) ---------- */
+{const w=WALL,NF=44,NZ=24,maxF=w.top*PI/180,pos=[],col=[],ix=[],bpos=[],zc=(w.z0+w.z1)/2;
+ const yl=[.96,.72,.02],rd=[.8,.14,.1],wh=[1,.82,.76];
+ for(let i=0;i<=NF;i++){const f=maxF*i/NF,sx=Math.sin(f),cy=Math.cos(f),x=w.x+w.R*sx,y=w.R*(1-cy);for(let j=0;j<=NZ;j++){const z=w.z0+(w.z1-w.z0)*j/NZ;pos.push(x,y,z);bpos.push(x+.3*sx,y-.3*cy,z);
+   const edge=Math.min(z-w.z0,w.z1-z)<2.2,top=i>=NF-3;let c=(edge||top)?yl:rd;
+   if(!edge&&!top){const k=Math.exp(-Math.pow((z-zc-1.5)/3.6,2))*Math.max(0,1-i/(NF*.8))*.6;c=[c[0]+(wh[0]-c[0])*k,c[1]+(wh[1]-c[1])*k,c[2]+(wh[2]-c[2])*k];}
+   col.push(c[0],c[1],c[2]);}}
+ for(let i=0;i<NF;i++)for(let j=0;j<NZ;j++){const a=i*(NZ+1)+j,b2=a+NZ+1;ix.push(a,b2,a+1,b2,b2+1,a+1);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();
- mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,side:THREE.DoubleSide}));
- // raised yellow lips along both sides and a rolled top edge
- const gm2=M({color:0x9aa3aa,roughness:.6,metalness:.3}),ym=M({color:0xf0b400,roughness:.35});
- for(const z of[w.z0,w.z1])for(let i=0;i<NF;i+=1){const f=maxF*(i+.5)/NF,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));const b=box(.9,.9,.5,ym,x,y+.35,z+(z===w.z0?.2:-.2));b.rotation.z=-f;}
- for(const f0 of[.1,.3,.5,.7,.9])for(const z of[w.z0+.5,(w.z0+w.z1)/2,w.z1-.5]){const f=maxF*f0,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));pipe([x+.4,0,z],[x+.4,Math.max(.2,y-.3),z],.14,gm2,8);}
- solids.push({x0:142,x1:153,z0:w.z0-.3,z1:w.z1+.3,y0:0,y1:9});}
+ mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.25,side:THREE.DoubleSide}));
+ const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(bpos,3));g2.setIndex(ix);g2.computeVertexNormals();
+ mesh(g2,M({color:0xf0b400,roughness:.4,side:THREE.DoubleSide}));
+ const gm2=M({color:0x9aa3aa,roughness:.6,metalness:.3}),ym=M({color:0xf0b400,roughness:.35}),rm=M({color:0xc02a1c,roughness:.3});
+ // thick yellow rim along both sides of the face and over the top
+ const seg=w.R*maxF/NF*1.12;
+ for(const z of[w.z0,w.z1])for(let i=0;i<NF;i++){const f=maxF*(i+.5)/NF,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));const b=box(seg,1.1,.8,ym,x-.5*Math.sin(f),y+.5*Math.cos(f)-.55,z+(z===w.z0?.4:-.4));b.rotation.z=f;}
+ {const f=maxF,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));const b=box(.9,.9,w.z1-w.z0+.8,ym,x-.1,y-.55,zc);b.rotation.z=f;}
+ // the long trough at the bottom: red floor, tall yellow sides
+ box(12,.1,w.z1-w.z0,rm,134,0,zc);
+ for(const z of[w.z0,w.z1]){box(12,1.2,.7,ym,134,0,z+(z===w.z0?.35:-.35));solids.push({x0:128,x1:140,z0:z-.5,z1:z+.5,y0:0,y1:1.2});}
+ for(const f0 of[.1,.3,.5,.7,.9])for(const z of[w.z0+.5,zc,w.z1-.5]){const f=maxF*f0,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));pipe([x+.5,0,z],[x+.5,Math.max(.2,y-.4),z],.14,gm2,8);}
+ solids.push({x0:142,x1:152,z0:w.z0-.3,z1:w.z1+.3,y0:0,y1:10});}
 /* ---------- distant scenery & clouds ---------- */
 {const g=new THREE.ConeGeometry(4,15,7),m=M({color:0x2d5a2a,roughness:1}),N=150,im=new THREE.InstancedMesh(g,m,N),o=new THREE.Object3D();
  for(let i=0;i<N;i++){const a=rnd(0,PI*2),r=rnd(170,320);o.position.set(Math.cos(a)*r,6,Math.sin(a)*r);o.scale.setScalar(rnd(.7,1.6));o.updateMatrix();im.setMatrixAt(i,o.matrix);}scene.add(im);
