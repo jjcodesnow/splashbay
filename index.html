@@ -75,6 +75,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #jhint{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:100px;height:100px;border-radius:50%;border:3px dashed rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:none}
 #btns{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-end}
 #btns button{border-radius:999px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+#zm{display:flex;flex-direction:column;gap:8px}#zm button{width:46px;height:46px;font-size:26px;line-height:1;padding:0}
 #btns button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #jump{width:66px;height:66px;background:rgba(255,255,255,.9);color:var(--deep);font-size:15px}
 #act{min-width:96px;height:84px;padding:0 18px;background:var(--sun);color:#3b2a00;font-size:17px;max-width:46vw;line-height:1.1}
@@ -88,7 +89,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div id="prompt" class="card"></div>
 <div id="jhint">Move</div>
 <div id="joy"><div id="knob"></div></div>
-<div id="btns"><button id="jump" aria-label="Jump">Jump</button><button id="act" hidden>Action</button></div>
+<div id="btns"><div id="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div><button id="jump" aria-label="Jump">Jump</button><button id="act" hidden>Action</button></div>
 </div>
 
 <style>
@@ -145,8 +146,8 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xd3e4ee,160,560);
-const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,900);
+scene.fog=new THREE.Fog(0xd3e4ee,200,900);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1400);
 const SUN=new V3(-.42,.8,.45).normalize();
 const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 
@@ -1121,7 +1122,8 @@ cv.addEventListener('pointermove',e=>{if(e.pointerId===inp.joyId){let dx=e.clien
  else if(e.pointerId===inp.lookId){const k=e.pointerType==='mouse'?.005:.007;yaw-=(e.clientX-inp.lx)*k;pitch=clamp(pitch+(e.clientY-inp.ly)*k*.8,-.15,1.25);inp.lx=e.clientX;inp.ly=e.clientY;}});
 function up(e){if(e.pointerId===inp.joyId){inp.joyId=null;inp.jx=inp.jy=0;joy.style.display='none';}if(e.pointerId===inp.lookId)inp.lookId=null;}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{dist=clamp(dist+e.deltaY*.01,3,16);e.preventDefault();},{passive:false});
+cv.addEventListener('wheel',e=>{dist=clamp(dist*Math.exp(e.deltaY*.0012),2,150);e.preventDefault();},{passive:false});
+{let zt=null;const zoom=k=>{dist=clamp(dist*k,2,150);};const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();zoom(k);clearInterval(zt);zt=setInterval(()=>zoom(k),60);});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>clearInterval(zt));};hold('zin',.93);hold('zout',1.07);}
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();inp.jump=true;});
 $('act').addEventListener('click',()=>doAct());
 let cur=null;function doAct(){if(cur&&!P.ride&&$('panel').hidden&&$('menu').hidden)cur.act();}
