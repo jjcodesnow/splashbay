@@ -656,7 +656,16 @@ mesh(new THREE.BoxGeometry(.06,.6,1),M({color:0xff5b45}),CX+10.5,9.2,CZ-4.4);
 // giant tipping bucket
 const bucket=new THREE.Group();bucket.position.set(CX,AY,CZ+AZ);scene.add(bucket);
 const tBucket=ctex(1024,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a63d6');gr.addColorStop(1,'#1b4cb8');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#ffd23f';g.fillRect(0,0,w,h*.27);g.fillStyle='#e0a800';g.fillRect(0,h*.27,w,5);
- g.fillStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=128)g.fillRect(x,h*.3,10,h);},true);
+ g.fillStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=128)g.fillRect(x,h*.3,10,h);
+ // original "Splash Bay" sign with a curling wave, on the front and the back
+ const sign1=cx=>{g.save();g.translate(cx,h*.64);
+  g.fillStyle='#8fd8ff';g.strokeStyle='#ffd23f';g.lineWidth=7;g.lineJoin='round';
+  g.beginPath();g.moveTo(-38,-4);g.bezierCurveTo(-40,-50,0,-74,30,-52);g.bezierCurveTo(8,-52,2,-34,14,-22);g.bezierCurveTo(26,-10,40,-6,46,-4);g.closePath();g.stroke();g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.moveTo(-20,-30);g.bezierCurveTo(-14,-52,10,-62,26,-52);g.bezierCurveTo(8,-50,-4,-40,-20,-30);g.fill();
+  g.font='900 50px Impact,Arial Black,sans-serif';g.textAlign='center';g.lineWidth=9;g.strokeStyle='#05445a';
+  g.strokeText('SPLASH BAY',0,52);g.fillStyle='#ffffff';g.fillText('SPLASH BAY',0,52);
+  g.restore();};
+ sign1(w*.5);sign1(0);sign1(w);},true);
 {const outer=mesh(new THREE.CylinderGeometry(1.45,1.1,2,40,1,true),M({map:tBucket,roughness:.35}),0,0,0,bucket);outer.rotation.y=PI;
  mesh(new THREE.CylinderGeometry(1.41,1.06,1.98,40,1,true),M({color:0x1a55b8,side:THREE.BackSide,roughness:.4}),0,0,0,bucket);}
 mesh(new THREE.TorusGeometry(1.45,.1,8,40),mYellow,0,1,0,bucket).rotation.x=PI/2;
