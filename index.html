@@ -220,8 +220,7 @@ const POOLS=[
  {id:'kids',x0:22,x1:52,z0:12,z1:29,floor:(x,z)=>Math.min(-.02,-.85+(z-12)/17*.85),lvl:-.18,slope:1},
  {id:'racer',x0:88,x1:99,z0:-44,z1:-36,floor:()=>-1.2,lvl:-.18},
  {id:'apool',x0:118,x1:132,z0:-36,z1:-24,floor:()=>-1.4,lvl:-.18},
- {id:'bpool',x0:153,x1:165,z0:-15,z1:-3,floor:()=>-1.4,lvl:-.18},
- {id:'fortpool',x0:-27.5,x1:-17,z0:45,z1:50,floor:()=>-1.0,lvl:-.18}];
+ {id:'bpool',x0:153,x1:165,z0:-15,z1:-3,floor:()=>-1.4,lvl:-.18}];
 // lazy river: a winding loop through the middle of the park
 const RIVER={id:'river',lvl:-.18,W:2.8,floor:()=>-1.1};
 {const c=new THREE.CatmullRomCurve3([[-28,-40],[-10,-46],[8,-42],[13,-28],[8,-14],[12,0],[0,6],[-14,2],[-26,4],[-31,-10],[-26,-24]].map(([x,z])=>new V3(x,0,z)),true,'centripetal');
@@ -836,10 +835,6 @@ const WALL={x:140,R:12,z0:-27,z1:-12,up:-17.5,dn:-22,top:84};
  B.push([141,5.6,-8.5],[146,4.6,-8.5],[150,3.2,-8.5],[153.4,2.2,-8.5]);
  SLIDES.push({n:'Red Boomerang',c:0xc0301c,r:.4,vr:2.2,pts:A,extra:true,at:[117.4,15,-16.2],raft:'raft4',drop:.67,wall:true,nosupX:139.5,segs:[[0,i1,'tube'],[i3,A.length-1,'tube']]});
  SLIDES.push({n:'Purple Cyclone',c:0x6c2fb8,r:1.9,pts:B,tube:true,extra:true,raft:'round',drop:.67,at:[117.4,15,-9.2]});}
-{const C=[-21.8,38.4],R=3.2,N=70,Pt=[[-27.2,7.4,41.5],[-25,7.3,41.5],[-23.2,7.2,41.5]];
- for(let k=0;k<=N;k++){const th=PI/2-k/N*3.5*PI;Pt.push([C[0]+R*Math.cos(th),7.2-k/N*4.9,C[1]+R*Math.sin(th)]);}
- Pt.push([-25,2.0,41.6],[-25,1.6,44],[-25,1.35,46.2],[-25,1.3,47.8]);
- SLIDES.push({n:'Outback Twister',c:0x1f4fc8,r:1.1,tube:true,extra:true,raft:'round',drop:.67,pts:Pt,at:[-27.6,6.3,41.5],pool:{x0:-27.5,x1:-17,z0:45,z1:50}});}
 const mSWk=mSW.clone();
 const samples=[];
 SLIDES.forEach((s,i)=>{s.curve=new THREE.CatmullRomCurve3(s.pts.map(v),false,'centripetal');s.len=s.curve.getLength();
@@ -1002,77 +997,6 @@ function switchback(o){const mC=M({color:0xc4bfb4,map:tConcrete,roughness:.95}),
  for(const z of[w.z0,w.z1]){box(12,1.2,.7,ym,134,0,z+(z===w.z0?.35:-.35));solids.push({x0:128,x1:140,z0:z-.5,z1:z+.5,y0:0,y1:1.2});}
  for(const f0 of[.2,.55,.9])for(const z of[w.z0+.5,w.z1-.5]){const f=maxF*f0,x=w.x+w.R*Math.sin(f),y=w.R*(1-Math.cos(f));pipe([x+.5,0,z],[x+.5,Math.max(.2,y-.4),z],.14,gm2,8);}
  solids.push({x0:142,x1:152,z0:w.z0-.3,z1:w.z1+.3,y0:0,y1:10});}
-/* ---------- Outback Play Fort, built from the Raging Waves photos: three blue-framed towers, twin blue slides, yellow stairs, net bridges, kangaroos, a croc and a giant bucket ---------- */
-const FORT={wat:new THREE.MeshStandardMaterial({color:0x9bd8f5,transparent:true,opacity:0,depthWrite:false,roughness:.08,emissive:0x2a6fb8,emissiveIntensity:.25})};
-{const H=3.4,bl=M({color:0x1f78e0,roughness:.4,metalness:.2}),rd=M({color:0xd03a38,roughness:.45}),yl=M({color:0xf2c418,roughness:.45}),og=M({color:0xe8742f,roughness:.5}),wd=M({color:0x9b6a3c,roughness:.75}),gn=M({color:0x6aa84f,roughness:.8}),tn=M({color:0xc98f55,roughness:.75}),gy=M({color:0x8c9099,roughness:.7}),pk=M({color:0xf48fb1,roughness:.5}),wt=M({color:0xf4f1e6,roughness:.5}),dk=M({color:0x2a2d33,roughness:.7}),pl=M({color:0xf3e08a,roughness:.6}),sk=M({color:0x7fa7b6,roughness:.5}),bn=M({color:0x2a8fe6,roughness:.35,metalness:.1}),net=M({color:0x20262b,transparent:true,opacity:.5,roughness:.9});
- const fr=(x0,z0,x1,z1,y,h)=>{h=h||1.05;const L=Math.hypot(x1-x0,z1-z0),a=Math.atan2(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/1.2));
-  mesh(new THREE.BoxGeometry(.1,.1,L),bl,(x0+x1)/2,y+h,(z0+z1)/2).rotation.y=a;mesh(new THREE.BoxGeometry(.06,.06,L),bl,(x0+x1)/2,y+h*.5,(z0+z1)/2).rotation.y=a;
-  for(let i=0;i<=n;i++){const f=i/n;pipe([x0+(x1-x0)*f,y,z0+(z1-z0)*f],[x0+(x1-x0)*f,y+h,z0+(z1-z0)*f],.04,bl,6);}};
- const deck=(x0,x1,z0,z1,y)=>{box(x1-x0,.28,z1-z0,yl,(x0+x1)/2,y-.28,(z0+z1)/2);surf(x0,x1,z0,z1,y,.3);};
- const skirt=(x0,x1,z,y)=>{box(x1-x0,y-.5,.14,pl,(x0+x1)/2,.3,z);box(x1-x0,.25,.16,gn,(x0+x1)/2,.3,z+.02);};
- const post=(x,z,h,r)=>pipe([x,0,z],[x,h,z],r||.13,bl,8);
- const stairs=(x0,x1,zE,dirZ,y0,y1,n)=>{const st=(y1-y0)/n,run=.34;for(let i=0;i<n;i++){const hh=y0+(i+1)*st,za=zE+dirZ*(n-1-i)*run,zb=zE+dirZ*(n-i)*run,zl=Math.min(za,zb),zh=Math.max(za,zb);surf(x0,x1,zl,zh,hh,99);box(x1-x0,hh-y0+.0,run,yl,(x0+x1)/2,y0,(zl+zh)/2);}
-  for(const x of[x0,x1]){const zt=zE,zbtm=zE+dirZ*n*run,L=Math.hypot(zbtm-zt,y1-y0);const r=mesh(new THREE.BoxGeometry(.08,.08,L),bl,x,(y0+y1)/2+1.0,(zt+zbtm)/2);r.rotation.x=Math.atan2(y1-y0,zbtm-zt);pipe([x,y1,zt],[x,y1+1,zt],.04,bl,6);pipe([x,y0,zbtm],[x,y0+1,zbtm],.04,bl,6);}};
- // ---- left tower (kangaroo roof)
- deck(-50,-44,37,45,H);for(const[x,z]of[[-50,37],[-44,37],[-50,45],[-44,45]])post(x,z,6.6);skirt(-50,-44,45.1,H);
- fr(-50,37,-44,37,H);fr(-50,37,-50,45,H);fr(-44,37,-44,40.4,H);fr(-44,43,-44,45,H);
- box(7.4,.3,9.6,wd,-47,6.6,41);for(let z=36.6;z<45.6;z+=1.2)box(7.4,.06,.08,dk,-47,6.88,z);
- {const m=mesh(new THREE.SphereGeometry(1,16,10),gn,-47,7.0,41);m.scale.set(3.1,.7,2.4);
-  const roo=(x,z,sc,ry)=>{const g=new THREE.Group();g.position.set(x,7.3,z);g.rotation.y=ry;g.scale.setScalar(sc);scene.add(g);mesh(new THREE.BoxGeometry(.5,1.0,.4),tn,0,.7,0,g).rotation.z=-.25;mesh(new THREE.BoxGeometry(.38,.34,.3),tn,.18,1.3,0,g);mesh(new THREE.BoxGeometry(.14,.1,.2),dk,.4,1.3,0,g);for(const z2 of[-.1,.1])mesh(new THREE.BoxGeometry(.06,.35,.06),tn,.05,1.62,z2,g);mesh(new THREE.BoxGeometry(.7,.14,.14),tn,-.55,.35,0,g).rotation.z=.4;mesh(new THREE.BoxGeometry(.2,.5,.3),tn,.0,.25,0,g);};
-  roo(-48.6,40.2,1.9,.3);roo(-46.0,41.2,2.5,-.2);roo(-47.6,43.2,1.4,.5);}
- // twin blue slides off the front of the left tower
- for(const x of[-49.2,-47.6]){const Ls=Math.hypot(5.8,H-.25),ang=Math.atan2(H-.25,5.8);const f=mesh(new THREE.BoxGeometry(1.4,.16,Ls),bn,x,(H+.25)/2-.1,47.95);f.rotation.x=ang;
-  for(const dx of[-.75,.75]){const w=mesh(new THREE.BoxGeometry(.16,.5,Ls),bn,x+dx,(H+.25)/2+.1,47.95);w.rotation.x=ang;}
-  const wsh=mesh(new THREE.BoxGeometry(1.1,.02,Ls),FORT.wat,x,(H+.25)/2-.01,47.95);wsh.rotation.x=ang;wsh.renderOrder=3;}
- stairs(-46.1,-44.3,45,1,0,H,12);
- // koala pole
- pipe([-52.2,0,41],[-52.2,7.6,41],.2,wd,8);mesh(new THREE.SphereGeometry(.7,12,10),gy,-52.2,6.5,41).scale.set(1,1.25,.9);mesh(new THREE.SphereGeometry(.4,10,8),gy,-52.2,7.5,41);for(const z of[-.4,.4])mesh(new THREE.SphereGeometry(.16,8,6),gy,-52.2,7.8,41+z);mesh(new THREE.BoxGeometry(.1,.14,.14),dk,-51.85,7.5,41);
- // ---- centre tower (red, bucket, croc)
- deck(-42,-36,38.5,45.5,H);skirt(-42,-36,45.6,H);for(const[x,z]of[[-41.6,39],[-36.4,39],[-41.6,45],[-36.4,45]]){pipe([x,0,z],[x,9.4,z],.16,rd,10);solids.push({x0:x-.2,x1:x+.2,z0:z-.2,z1:z+.2,y0:0,y1:9});}
- fr(-42,38.5,-36,38.5,H);fr(-42,38.5,-42,40.5,H);fr(-42,42.5,-42,45.5,H);fr(-36,38.5,-36,40.5,H);fr(-36,42.5,-36,45.5,H);
- stairs(-40.2,-38.0,45.5,1,0,H,12);
- box(7.6,.3,7,sk,-39,6.8,42);for(const x of[-41.9,-36.1])for(let y=4.5;y<6.6;y+=.45)box(.08,.3,6.8,og,x,y,42);for(let y=4.5;y<6.6;y+=.45)box(5.8,.3,.08,og,-39,y,45.4);
- {const g=new THREE.Group();g.position.set(-39,7.1,42);g.rotation.y=PI;g.scale.setScalar(.8);scene.add(g);const sk2=M({color:0x8fb4c2,roughness:.5}),dk2=M({color:0x6a93a6,roughness:.55});
-  const part=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,g);
-  part(3.4,.8,1.5,sk2,0,.6,0);part(3.2,.35,1.1,dk2,0,1.1,0);for(let i=-3;i<=3;i++)part(.22,.22,.3,dk2,i*.42,1.3,0);
-  part(1.8,.55,1.0,sk2,2.5,.5,0);part(1.5,.4,.7,dk2,3.8,.45,0);part(1.0,.28,.4,dk2,4.7,.4,0);part(2.4,.5,.95,sk2,-2.6,1.0,0);part(2.4,.3,.85,sk2,-2.6,.35,0);
-  for(let i=0;i<9;i++)for(const z of[-.36,.36])part(.1,.2,.08,wt,-1.8-i*.24,.66,z);for(const z of[-.3,.3]){part(.3,.3,.3,dk2,-1.75,1.4,z);part(.12,.12,.12,M({color:0xf2d24a}),-1.85,1.45,z*1.1);}
-  for(const[x,z]of[[-1,-.9],[-1,.9],[1.4,-.9],[1.4,.9]])part(.5,.55,.35,dk2,x,.3,z);}
- {const bk=mesh(new THREE.CylinderGeometry(.95,.8,1.5,20),bl,-39,9.4,42);mesh(new THREE.CylinderGeometry(.97,.97,.4,20),yl,-39,10.3,42);mesh(new THREE.TorusGeometry(.97,.05,6,20),rd,-39,10.5,42).rotation.x=PI/2;
-  for(const z of[-1.1,1.1]){pipe([-39,9.4,42+z],[-39,11.2,42+z],.06,rd,6);}pipe([-39,11.2,40.9],[-39,11.2,43.1],.06,rd,6);
-  const kb=new THREE.Group();kb.position.set(-39,11.45,40.9);scene.add(kb);mesh(new THREE.BoxGeometry(.2,.4,.2),wt,0,.2,0,kb);mesh(new THREE.BoxGeometry(.2,.16,.2),wt,0,.5,0,kb);mesh(new THREE.BoxGeometry(.12,.28,.1),dk,-.14,.2,0,kb);mesh(new THREE.BoxGeometry(.18,.06,.08),dk,.15,.5,0,kb);}
- {const w1=wheel(-42.7-CX,7.6,39.2-CZ,0xf48fb1);if(w1.parent){w1.parent.rotation.y=0;w1.parent.scale.setScalar(1.1);}WHEELS.push(w1);pipe([-42.7,7.6,39.2],[-41.8,7.6,39.2],.07,rd,8);}
- pipe([-36,7.6,40.2],[-35.0,7.6,40.2],.06,rd,6);pipe([-35.0,7.6,40.2],[-35.0,6.9,40.2],.05,rd,6);mesh(new THREE.CylinderGeometry(.6,.14,.7,14),yl,-35.0,6.5,40.2);
- // ---- right tower (wood roof, jeep, big orange wheel)
- deck(-33,-27,37,45,H);for(const[x,z]of[[-33,37],[-27,37],[-33,45],[-27,45]])post(x,z,8.6);skirt(-33,-27,45.1,H);
- fr(-33,37,-27,37,H);fr(-27,37,-27,45,H);fr(-33,37,-33,40,H);fr(-33,43,-33,45,H);fr(-31,45,-27,45,H);
- deck(-31,-27,37,45,6.2);skirt(-31,-27,45.1,6.2);fr(-31,37,-27,37,6.2);fr(-27,37,-27,40.6,6.2);fr(-27,42.4,-27,45,6.2);fr(-31,45,-27,45,6.2);fr(-31,37,-31,41.4,6.2);
- stairs(-32.8,-31.0,40.4,-1,H,6.2,10);
- box(7.2,.3,9.6,wd,-30,8.6,41);for(let z=36.6;z<45.6;z+=1.2)box(7.2,.06,.08,dk,-30,8.88,z);
- {const g=new THREE.Group();g.position.set(-30,8.9,41);g.rotation.y=PI/2;g.scale.setScalar(1.45);scene.add(g);const jm=M({color:0xd8b03a,roughness:.5});
-  mesh(new THREE.BoxGeometry(3.0,.7,1.5),jm,0,.55,0,g);mesh(new THREE.BoxGeometry(1.5,.6,1.4),jm,-.2,1.15,0,g);mesh(new THREE.BoxGeometry(1.3,.35,1.0),wd,-.2,1.6,0,g);
-  for(const[x,z]of[[-.9,-.8],[-.9,.8],[.9,-.8],[.9,.8]]){mesh(new THREE.CylinderGeometry(.34,.34,.25,12),dk,x,.3,z,g).rotation.x=PI/2;}}
- {const w2=wheel(-26.3-CX,5.9,38.3-CZ,0xe8742f);if(w2.parent){w2.parent.rotation.y=0;w2.parent.scale.setScalar(1.8);}WHEELS.push(w2);pipe([-26.3,5.9,38.3],[-27,5.9,38.3],.1,bl,8);}
- stairs(-31,-28.8,45,1,0,H,12);
- // ---- net bridges between the towers
- for(const[xa,xb]of[[-44,-42],[-36,-33]]){deck(xa,xb,40.5,42.5,H);for(const z of[40.5,42.5]){fr(xa,z,xb,z,H);const L=xb-xa;mesh(new THREE.BoxGeometry(L,.9,.04),net,(xa+xb)/2,H+.55,z);}}
- // ---- pipe frames, nets, murals (like the photos)
- {const murTex=ctex(512,128,g=>{g.fillStyle='#f3e18a';g.fillRect(0,0,512,128);g.fillStyle='#e0a14e';g.beginPath();g.moveTo(0,128);g.quadraticCurveTo(120,48,260,100);g.quadraticCurveTo(380,60,512,108);g.lineTo(512,128);g.fill();
-   for(const[x,y]of[[50,66],[140,56],[250,70],[340,60],[440,64]]){g.fillStyle='#6a4426';g.fillRect(x,y,5,42);g.fillStyle='#4f9a3c';g.beginPath();g.arc(x+2,y,22,0,7);g.fill();}g.fillStyle='#e8742f';g.fillRect(0,118,512,10);}),murM=M({map:murTex,roughness:.7,side:THREE.DoubleSide});
-  for(const[xa,xb,z,y]of[[-50,-44,45.2,H],[-42,-36,45.7,H],[-33,-27,45.2,H]])mesh(new THREE.PlaneGeometry(xb-xa,y-.5),murM,(xa+xb)/2,(y+.5)/2+.0,z);mesh(new THREE.PlaneGeometry(4,2.7),murM,-29,4.8,45.2);
-  for(const x of[-50.05,-43.95])mesh(new THREE.PlaneGeometry(8,H-.5),murM,x,(H+.5)/2,41).rotation.y=PI/2;
-  const frame=(x0,x1,z0,z1,y)=>{for(const[a,b]of[[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x1,z1],[x0,z1]],[[x0,z1],[x0,z0]]])pipe([a[0],y,a[1]],[b[0],y,b[1]],.09,bl,8);for(const[x,z]of[[x0,z0],[x1,z0],[x1,z1],[x0,z1]])mesh(new THREE.SphereGeometry(.15,8,6),bl,x,y,z);};
-  const brace=(xa,za,xb,zb,y0,y1)=>pipe([xa,y0,za],[xb,y1,zb],.05,bl,6);
-  frame(-50,-44,37,45,5.4);frame(-50,-44,37,45,6.6);frame(-33,-27,37,45,5.6);frame(-33,-27,37,45,8.6);frame(-33,-27,37,45,7.2);frame(-41.6,-36.4,39,45,6.2);frame(-41.6,-36.4,39,45,9.4);
-  for(const[x0,x1,z0,z1,y0,y1]of[[-50,-44,37,37,H,6.6],[-50,-50,37,45,H,6.6],[-33,-27,37,37,H,8.6],[-27,-27,37,45,H,8.6],[-41.6,-36.4,39,39,H,9.4],[-41.6,-41.6,39,45,H,9.4]]){brace(x0,z0,x1,z1,y0,y1);brace(x0,z0,x1,z1,y1,y0);}
-  for(const[x0,z0,x1,z1,y]of[[-50,37,-44,37,H],[-50,37,-50,45,H],[-33,37,-27,37,H],[-27,37,-27,45,H],[-42,38.5,-36,38.5,H],[-31,37,-27,37,6.2],[-27,37,-27,45,6.2]]){const L=Math.hypot(x1-x0,z1-z0);mesh(new THREE.BoxGeometry(.03,.9,L),net,(x0+x1)/2,y+.55,(z0+z1)/2).rotation.y=Math.atan2(x1-x0,z1-z0)+PI/2-PI/2;}
- }
- // ---- signs, bowls, directional arrows
- pipe([-35.2,0,47.2],[-35.2,3.4,47.2],.1,wd,8);pipe([-32.6,0,47.2],[-32.6,3.4,47.2],.1,wd,8);sign('WELCOME',3.2,.85,-33.9,2.9,47.3,0,'#7b4b24','#8be0f2');
- {const d=mesh(new THREE.BoxGeometry(.9,.9,.08),yl,-33.9,4.2,47.2);d.rotation.z=PI/4;mesh(new THREE.BoxGeometry(.4,.22,.04),dk,-33.9,4.2,47.25);}
- pipe([-34.5,0,36.4],[-34.5,11.6,36.4],.07,bl,6);for(const[y,c]of[[11.1,0xf2a21a],[10.3,0xe8742f]]){const a=mesh(new THREE.BoxGeometry(1.3,.32,.06),M({color:c}),-35.2,y,36.4);const t=mesh(new THREE.BoxGeometry(.3,.3,.06),M({color:c}),-35.95,y,36.4);t.rotation.z=PI/4;}
- for(const[x,c]of[[-37.2,0xd9302c],[-35.2,0xf2c418],[-33.0,0x2a8fe6]]){const z=50.4;pipe([x,0,z],[x,1.1,z],.14,M({color:c}),10);mesh(new THREE.CylinderGeometry(.85,.3,.3,16),M({color:c,roughness:.4}),x,1.25,z);mesh(new THREE.CylinderGeometry(.5,.5,.2,12),M({color:c}),x,.1,z);}
-}
 /* ---------- distant scenery & clouds ---------- */
 {const g=new THREE.ConeGeometry(4,15,7),m=M({color:0x2d5a2a,roughness:1}),N=150,im=new THREE.InstancedMesh(g,m,N),o=new THREE.Object3D();
  for(let i=0;i<N;i++){const a=rnd(0,PI*2),r=rnd(170,320);o.position.set(Math.cos(a)*r,6,Math.sin(a)*r);o.scale.setScalar(rnd(.7,1.6));o.updateMatrix();im.setMatrixAt(i,o.matrix);}scene.add(im);
@@ -1448,7 +1372,7 @@ function stepRide(dt){if(P.ride.funnel)return stepFunnel(dt);const R=P.ride,s=SL
  else if(s.tube){camGoal.copy(f.p).addScaledVector(f.T,-1.7).addScaledVector(f.nup,.12);lookGoal.copy(f.p).addScaledVector(f.T,3);}
  else{camGoal.copy(pos).addScaledVector(f.T,s.kid?-3.4:-4.6).addScaledVector(UP,s.kid?1.8:2.3);lookGoal.copy(pos).addScaledVector(f.T,4);}
  if(R.s>=s.len){setMat(char,false);P.ride=null;P.push.set(f.T.x*R.v*.75,0,f.T.z*R.v*.75);P.vy=2;P.grounded=false;P.heading=Math.atan2(f.T.x,f.T.z);yaw=P.heading+PI;
-  if(s.extra){const PR=s.pool||(s.wall?{x0:118,x1:132,z0:-36,z1:-24}:{x0:153,x1:165,z0:-15,z1:-3});P.x=clamp(f.p.x+f.T.x*3,PR.x0+1.5,PR.x1-1.5);P.z=clamp(f.p.z+f.T.z*3,PR.z0+1.5,PR.z1-1.5);P.y=Math.max(P.y,1.2);P.push.set(f.T.x*2,0,f.T.z*2);P.vy=0;toast(`Splash! ${s.n} done!`);sfxSplash(1);splash(P.x,.2,P.z,50);return;}
+  if(s.extra){const PR=s.wall?{x0:118,x1:132,z0:-36,z1:-24}:{x0:153,x1:165,z0:-15,z1:-3};P.x=clamp(f.p.x+f.T.x*3,PR.x0+1.5,PR.x1-1.5);P.z=clamp(f.p.z+f.T.z*3,PR.z0+1.5,PR.z1-1.5);P.y=Math.max(P.y,1.2);P.push.set(f.T.x*2,0,f.T.z*2);P.vy=0;toast(`Splash! ${s.n} done!`);sfxSplash(1);splash(P.x,.2,P.z,50);return;}
   if(s.kid){toast(`Wheee! ${s.n}!`);return;}
   const key=s.racer?'R':R.i,first=!S.rides.has(key);S.rides.add(key);renderGoals();toast(first?`Wheee! ${s.n} done (${S.rides.size}/5)`:`Wheee! ${s.n} again!`);}}
 
@@ -1594,10 +1518,6 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
   wet.material.opacity=Math.min(1,Math.max(0,wet.material.opacity+(fn>.05?dt*1.5:-dt*.12)));}
  if(gearSpin>0){gearSpin-=dt;gear.children.forEach(k=>k.rotation.x+=dt*9*Math.min(1,gearSpin));}
  if(bellSwing>0){bellSwing-=dt;bell.rotation.z=Math.sin(S.t*13)*.45*Math.min(1,bellSwing);}else bell.rotation.z*=.9;
-  if(S.water.splash){rate('fcurt',150,dt,()=>{const a=rnd(0,PI*2),r=rnd(0,1.1);emit(-39+Math.cos(a)*r,8.6,42+Math.sin(a)*r,Math.cos(a)*rnd(.3,2.4),rnd(-1,.3),Math.sin(a)*rnd(.3,2.4),1.7);});
-   rate('ffun',30,dt,()=>emit(-35+rnd(-.25,.25),6.1,40.2+rnd(-.25,.25),rnd(-.4,.4),0,rnd(-.4,.4),.9));
-   rate('fslide',70,dt,()=>{const t=Math.random(),x=Math.random()<.5?-49.2:-47.6;emit(x+rnd(-.5,.5),3.4-t*3.1+.2,45+t*5.8,rnd(-.4,.4),rnd(.5,1.6),rnd(.5,1.5),.7);});}
-  FORT.wat.opacity+=((S.water.splash?.5:0)-FORT.wat.opacity)*Math.min(1,dt*3);
  // buoys
  {let lv=0;if(MUS.on&&MUS.an){MUS.an.getByteFrequencyData(MUS.fd);for(let i=0;i<6;i++)lv+=MUS.fd[i];lv=lv/6/255;}const sc=1+lv*.35;for(const k of SPK)for(const c of k.cones)c.scale.set(sc,1,sc);}
  if(S.waveAmp>.01||frame<3)buoys.forEach(b=>b.position.y=-.12+waveH(b.position.x,-42));
