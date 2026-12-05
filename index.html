@@ -849,7 +849,7 @@ SLIDES.forEach((s,i)=>{s.curve=new THREE.CatmullRomCurve3(s.pts.map(v),false,'ce
  for(let d=0;d<=s.len;d+=.5){const p=s.curve.getPointAt(d/s.len);samples.push(p);}
  if(!s.racer)addI(s.at[0],s.at[1],s.at[2],s.kid?.95:1.8,()=>'Ride '+s.n,()=>startMyRide(i));});
 SLIDES.forEach(s=>{if(s.racer)return;for(let d=s.kid?1.5:2;d<s.len;d+=s.kid?2.4:3.2){const f=frameAt(s.curve,d/s.len);const bot=f.p.y-s.r-.04;const gh=groundAt(f.p.x,f.p.z,bot).h;
- if(s.nosupX&&f.p.x>s.nosupX)continue;if(s.wall&&f.p.y<2.5&&f.p.x>126)continue;if(bot-gh<.5)continue;if(samples.some(q=>q.y<bot-1.2&&Math.abs(q.x-f.p.x)<1.4&&Math.abs(q.z-f.p.z)<1.4))continue;
+ if(s.nosupX&&f.p.x>s.nosupX)continue;if(s.wall&&f.p.y<2.5&&f.p.x>126)continue;if(bot-gh<.5)continue;if(samples.some(q=>q.y<bot-(s.extra?.5:1.2)&&Math.abs(q.x-f.p.x)<(s.extra?2.8:1.4)&&Math.abs(q.z-f.p.z)<(s.extra?2.8:1.4)))continue;
  pipe([f.p.x,gh,f.p.z],[f.p.x,bot,f.p.z],s.kid?.08:.12,s.kid?mBlue:mSteel);const sd=box(s.r*1.8,.1,.25,s.kid?mBlue:mSteel,f.p.x,bot-.05,f.p.z);sd.rotation.y=Math.atan2(f.T.x,f.T.z);}});
 lpipe([12.2,0,4.4],[12.2,5.4,4.4],.22,mBlue,12);
 // rainbow racer: big gray columns, tower and runout
@@ -1368,7 +1368,8 @@ function stepRide(dt){if(P.ride.funnel)return stepFunnel(dt);const R=P.ride,s=SL
  if(s.tube){camGoal.copy(f.p).addScaledVector(f.T,-1.7).addScaledVector(f.nup,.12);lookGoal.copy(f.p).addScaledVector(f.T,3);}
  else{camGoal.copy(pos).addScaledVector(f.T,s.kid?-3.4:-4.6).addScaledVector(UP,s.kid?1.8:2.3);lookGoal.copy(pos).addScaledVector(f.T,4);}
  if(R.s>=s.len){setMat(char,false);P.ride=null;P.push.set(f.T.x*R.v*.75,0,f.T.z*R.v*.75);P.vy=2;P.grounded=false;P.heading=Math.atan2(f.T.x,f.T.z);yaw=P.heading+PI;
-  if(s.kid||s.extra){toast(`Wheee! ${s.n}!`);return;}
+  if(s.extra){const PR=s.wall?{x0:118,x1:132,z0:-36,z1:-24}:{x0:153,x1:165,z0:-15,z1:-3};P.x=clamp(f.p.x+f.T.x*3,PR.x0+1.5,PR.x1-1.5);P.z=clamp(f.p.z+f.T.z*3,PR.z0+1.5,PR.z1-1.5);P.y=Math.max(P.y,1.2);P.push.set(f.T.x*2,0,f.T.z*2);P.vy=0;toast(`Splash! ${s.n} done!`);sfxSplash(1);splash(P.x,.2,P.z,50);return;}
+  if(s.kid){toast(`Wheee! ${s.n}!`);return;}
   const key=s.racer?'R':R.i,first=!S.rides.has(key);S.rides.add(key);renderGoals();toast(first?`Wheee! ${s.n} done (${S.rides.size}/5)`:`Wheee! ${s.n} again!`);}}
 
 /* ---------- minimap ---------- */
