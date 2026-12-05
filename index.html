@@ -555,7 +555,7 @@ for(const x of[-1.6,1.6]){lpipe([x,8.5,-5.1],[x,8.5,-1.9],.12,mRed);lpipe([x,5.6
 {const tR=ctex(128,128,g=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#b8231d':'#e0372d';g.fillRect(i*16,0,16,128);}},false);const rm=M({map:tR,roughness:.5,metalness:.2});tR.repeat.set(2,1);lbox(3.9,.14,3.9,rm,0,8.5,-3.5);}
 // magenta loop arms on both sides of the bucket, with fill nozzles at the top
 const AY=10.7,AZ=-1.9;
-const mMag=M({color:0xc8186e,roughness:.35,metalness:.2});
+const mMag=M({color:0xc9322c,roughness:.38,metalness:.2});
 const TY=12.45;
 for(const sx of[-1,1]){const P0=[sx*1.78,8.62,AZ],H=[sx*1.78,AY,AZ],O=[sx*2.55,AY,AZ],T=[sx*2.55,TY,AZ],I=[sx*1.0,12.8,AZ],N=[sx*1.0,12.55,AZ];
  lpipe(P0,H,.16,mMag,12);
@@ -564,7 +564,7 @@ for(const sx of[-1,1]){const P0=[sx*1.78,8.62,AZ],H=[sx*1.78,AY,AZ],O=[sx*2.55,A
   const path=new THREE.CurvePath();path.add(new THREE.LineCurve3(w(H),a1));path.add(new THREE.QuadraticBezierCurve3(a1,c1,b1));path.add(new THREE.LineCurve3(b1,a2));path.add(new THREE.QuadraticBezierCurve3(a2,c2,b2));path.add(new THREE.LineCurve3(b2,w(E)));
   {const mIn=mMag.clone();mIn.side=THREE.DoubleSide;mesh(new THREE.TubeGeometry(path,90,.12,14,false),mIn);}
   // darker lining inside the pipe so the inside reads as a solid pipe, not a see-through hole
-  {const mLine=M({color:0x7a0f42,roughness:.7,side:THREE.BackSide});const tp=new THREE.CurvePath();tp.add(new THREE.LineCurve3(w([sx*2.1,TY,AZ]),w(E)));mesh(new THREE.TubeGeometry(tp,4,.112,14,false),mLine).castShadow=false;}
+  {const mLine=M({color:0x701410,roughness:.7,side:THREE.BackSide});const tp=new THREE.CurvePath();tp.add(new THREE.LineCurve3(w([sx*2.1,TY,AZ]),w(E)));mesh(new THREE.TubeGeometry(tp,4,.112,14,false),mLine).castShadow=false;}
   // slanted cut at the end of the pipe: the bottom pokes out past the top, like the real one
   {const A=w(E),Tn=new V3(-sx,0,0),side=new V3().crossVectors(Tn,UP).normalize(),nup=new V3().crossVectors(side,Tn).normalize(),R=.12,NR=20,NU=6,L0=.04,LB=.26,pos=[],ix=[],edge=[];
    const Pt=(u,a)=>{const len=L0+LB*(Math.sin(a)+1)/2;return A.clone().addScaledVector(Tn,u*len).addScaledVector(side,Math.cos(a)*R).addScaledVector(nup,-Math.sin(a)*R);};
@@ -575,6 +575,8 @@ for(const sx of[-1,1]){const P0=[sx*1.78,8.62,AZ],H=[sx*1.78,AY,AZ],O=[sx*2.55,A
    for(let j=0;j<NR;j++)edge.push(Pt(1,j/NR*PI*2));mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge,true),60,.018,6,true),mMag);}}
  const hub=mesh(new THREE.CylinderGeometry(.26,.26,.3,16),mMag,CX+sx*1.78,AY,CZ+AZ);hub.rotation.z=PI/2;
  }
+{const kb=new THREE.Group();kb.position.set(CX-2.55,TY+.14,CZ+AZ);scene.add(kb);const wt=M({color:0xf4f1e6,roughness:.6}),dk=M({color:0x4a3c33,roughness:.7});
+ mesh(new THREE.BoxGeometry(.22,.4,.24),wt,0,.2,0,kb);mesh(new THREE.BoxGeometry(.22,.2,.24),wt,0,.5,0,kb);mesh(new THREE.BoxGeometry(.1,.3,.2),dk,-.13,.22,0,kb);mesh(new THREE.BoxGeometry(.22,.07,.1),M({color:0x2b2b2b}),.17,.5,0,kb);mesh(new THREE.BoxGeometry(.06,.3,.06),dk,-.1,.0,0,kb);}
 // bearing housings on top of both posts, and the spinning gear + white hose + blue valve on the right side
 for(const sx of[-1,1]){mesh(new THREE.CylinderGeometry(.31,.31,.5,20),mMag,CX+sx*1.78,AY+.02,CZ+AZ);mesh(new THREE.SphereGeometry(.31,20,10,0,PI*2,0,PI/2),mMag,CX+sx*1.78,AY+.27,CZ+AZ);}
 // the round knob ("belt") on each side where the arm leaves the pivot: it spins before the bucket dumps
@@ -640,13 +642,8 @@ for(let i=0;i<12;i++){const b=mesh(new THREE.BoxGeometry(.18,.95,.03),M({color:0
 mesh(new THREE.BoxGeometry(.06,.6,1),M({color:0xff5b45}),CX+10.5,9.2,CZ-4.4);
 // giant tipping bucket
 const bucket=new THREE.Group();bucket.position.set(CX,AY,CZ+AZ);scene.add(bucket);
-const tBucket=ctex(1024,256,(g,w,h)=>{g.fillStyle='#1b5fcf';g.fillRect(0,0,w,h);g.fillStyle='#ffd23f';g.fillRect(0,0,w,h*.24);g.fillStyle='#f0b400';g.fillRect(0,h*.22,w,6);
- g.fillStyle='#2f86ea';g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=6)g.lineTo(x,h*.78+Math.sin(x/38)*10);g.lineTo(w,h);g.fill();
- g.strokeStyle='#ffffff';g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x+=6)g.lineTo(x,h*.78+Math.sin(x/38)*10);g.stroke();
- const cx=w*.5;g.fillStyle='#ffffff';g.beginPath();g.ellipse(cx,h*.52,205,66,0,0,PI*2);g.fill();g.fillStyle='#ff7a1a';g.beginPath();g.ellipse(cx,h*.52,196,58,0,0,PI*2);g.fill();
- g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font="700 62px Fredoka, Arial, sans-serif";g.lineWidth=10;g.strokeStyle='#0d3f8f';g.strokeText('SPLASH TOWN',cx,h*.5);g.fillStyle='#ffffff';g.fillText('SPLASH TOWN',cx,h*.5);
- g.font="700 30px Fredoka, Arial, sans-serif";g.fillStyle='#ffd23f';g.fillText('G I A N T   B U C K E T',cx,h*.68);
- for(const bx of[w*.1,w*.9]){g.fillStyle='#ffffff';g.beginPath();g.arc(bx,h*.55,30,0,PI*2);g.fill();g.fillStyle='#2f86ea';g.beginPath();g.arc(bx,h*.55,18,0,PI*2);g.fill();}},true);
+const tBucket=ctex(1024,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a63d6');gr.addColorStop(1,'#1b4cb8');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#ffd23f';g.fillRect(0,0,w,h*.27);g.fillStyle='#e0a800';g.fillRect(0,h*.27,w,5);
+ g.fillStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=128)g.fillRect(x,h*.3,10,h);},true);
 {const outer=mesh(new THREE.CylinderGeometry(1.45,1.1,2,40,1,true),M({map:tBucket,roughness:.35}),0,0,0,bucket);outer.rotation.y=PI;
  mesh(new THREE.CylinderGeometry(1.41,1.06,1.98,40,1,true),M({color:0x1a55b8,side:THREE.BackSide,roughness:.4}),0,0,0,bucket);}
 mesh(new THREE.TorusGeometry(1.45,.1,8,40),mYellow,0,1,0,bucket).rotation.x=PI/2;
