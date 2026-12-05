@@ -1016,7 +1016,7 @@ const rampWat=new THREE.MeshStandardMaterial({color:0x8fd0f2,transparent:true,op
  box(.3,.18,R.z1-R.z0+1.4,mR,R.px1,R.top+.95,zc);pipe([R.px1,0,zc],[R.px1,R.top,zc],.12,mB,8);
  for(const x of[-34,-30]){for(const z of[R.z0-.5,R.z1+.5])pipe([x,0,z],[x,R.top-.2,z],.13,mB,8);}
  // the crocodile, facing down the ramp
- const cg=new THREE.Group();cg.position.set(-30.4,R.top,zc);cg.scale.setScalar(1.35);scene.add(cg);
+ const cg=new THREE.Group();cg.position.set(-49.4,0,zc);cg.rotation.y=PI;cg.scale.setScalar(.85);scene.add(cg);
  const sk=M({color:0x7e9aa4,roughness:.55}),dk=M({color:0x5d7a85,roughness:.6}),wt=M({color:0xf4f1e6,roughness:.5}),pk=M({color:0xd98a8a,roughness:.6});
  const part=(w,h,d,m,x,y,z,rx,ry,rz)=>{const o=mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,cg);if(rz)o.rotation.z=rz;if(ry)o.rotation.y=ry;return o;};
  part(3.4,.8,1.5,sk,0,.6,0);part(3.2,.35,1.1,dk,0,1.1,0);for(let i=-3;i<=3;i++)part(.22,.22,.3,dk,i*.42,1.3,0);
@@ -1028,6 +1028,16 @@ const rampWat=new THREE.MeshStandardMaterial({color:0x8fd0f2,transparent:true,op
  for(const z of[-.3,.3]){mesh(new THREE.SphereGeometry(.2,10,8),dk,-.05,.75,z,hd);mesh(new THREE.SphereGeometry(.09,8,6),M({color:0xf2d24a}),-.15,.8,z*1.1,hd);}
  for(const[x,z]of[[-1,-.9],[-1,.9],[1.4,-.9],[1.4,.9]])part(.5,.55,.35,dk,x,.3,z*1.0);
  cg.userData.hd=hd;cg.userData.jaw=jaw;RAMP.cg=cg;RAMP.hd=hd;RAMP.jaw=jaw;
+ // two walk-over bridges across the blue ramp, with stairs up each side
+ for(const xb of[-43,-38]){const hb=rampY(xb)+2.3,n=Math.ceil(hb/.32),st=hb/n,run=.32,zN=R.z0-.5,zS=R.z1+.5;
+  surf(xb-1.1,xb+1.1,zN,zS,hb,.25);box(2.2,.25,zS-zN,mB,xb,hb-.25,zc);
+  for(const z of[zN,zS]){}
+  for(let i=0;i<n;i++){const hh=(i+1)*st;surf(xb-1.1,xb+1.1,zS+(n-1-i)*run,zS+(n-i)*run,hh,99);box(2.2,hh,run,mB,xb,0,zS+(n-1-i+.5)*run+.0);
+   surf(xb-1.1,xb+1.1,zN-(n-i)*run,zN-(n-1-i)*run,hh,99);box(2.2,hh,run,mB,xb,0,zN-(n-1-i+.5)*run);}
+  const zE1=zS+n*run,zE0=zN-n*run;
+  for(const x of[xb-1.1,xb+1.1]){box(.12,.12,zS-zN+.2,mR,x,hb+.95,zc);for(const z of[zN+.1,zS-.1,zc])pipe([x,hb,z],[x,hb+1,z],.05,mR,6);
+   for(const[za,zb]of[[zS,zE1],[zN,zE0]]){const L=Math.hypot(zb-za,hb),r=mesh(new THREE.BoxGeometry(.1,.1,L),mR,x,hb/2+1.0,(za+zb)/2);r.rotation.x=Math.atan2(hb,zb-za);}}
+  for(const x of[xb-1.1,xb+1.1])for(const z of[zN,zS])pipe([x,0,z],[x,hb-.2,z],.1,mB,8);}
  sign('GATOR RAMP',3.4,.6,-45.2,2.6,R.z0-1.2,0,'#1c4fa8','#ffffff');}
 /* ---------- distant scenery & clouds ---------- */
 {const g=new THREE.ConeGeometry(4,15,7),m=M({color:0x2d5a2a,roughness:1}),N=150,im=new THREE.InstancedMesh(g,m,N),o=new THREE.Object3D();
@@ -1552,7 +1562,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
  if(bellSwing>0){bellSwing-=dt;bell.rotation.z=Math.sin(S.t*13)*.45*Math.min(1,bellSwing);}else bell.rotation.z*=.9;
   if(S.water.splash){rate('ramp',90,dt,()=>{const x=rnd(RAMP.x0,RAMP.x1+3),z=rnd(RAMP.z0-.5,RAMP.z1+.5);emit(x,rampY(Math.min(x,RAMP.x1))+.3,z,rnd(-1.5,1.5),rnd(3,6.5),rnd(-2.5,2.5),1.3);});
    rate('rampn',36,dt,()=>{const x=rnd(RAMP.x0+1,RAMP.x1),z=Math.random()<.5?RAMP.z0-.1:RAMP.z1+.1;emit(x,rampY(x)+1,z,rnd(-.5,.5),rnd(4,7),(z<RAMP.z0+2?1:-1)*rnd(1.5,3.2),1.4);});
-   rate('crocw',110,dt,()=>{emit(-30.4-3.6*1.35,RAMP.top+1.6,(RAMP.z0+RAMP.z1)/2+rnd(-.2,.2),-rnd(4,8),rnd(2,5),rnd(-1.5,1.5),1.4);});}
+   rate('crocw',110,dt,()=>{emit(-46.6,1.3,(RAMP.z0+RAMP.z1)/2+rnd(-.2,.2),rnd(5,9),rnd(2.5,5),rnd(-1.5,1.5),1.5);});}
   rampWat.opacity+=((S.water.splash?.5:0)-rampWat.opacity)*Math.min(1,dt*3);
   if(RAMP.jaw){RAMP.jaw.rotation.z=-(.12+.1*Math.sin(S.t*2.2))*(S.water.splash?1.6:.4);RAMP.hd.rotation.y=Math.sin(S.t*.7)*.18;}
  // buoys
