@@ -527,7 +527,7 @@ const tBars=ctex(64,64,(g,w,h)=>{g.fillStyle='#1fa2e8';g.fillRect(26,0,12,h);},f
 const mBars=M({map:tBars,transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.4});
 const tPlank=ctex(256,256,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=`hsl(${26+rnd(-4,4)},${45+rnd(-8,8)}%,${38+rnd(-6,6)}%)`;g.fillRect(0,i*32,w,30);g.fillStyle='#3a2414';g.fillRect(0,i*32+30,w,2);}noise(g,w,h,3000,['#2c1a0e','#8a5a32'],.4,1.5);});
 const mPlank=M({map:tPlank,roughness:.85});
-{const m=mesh(new THREE.CircleGeometry(16,72),mPad,CX,.015,CZ);m.rotation.x=-PI/2;m.castShadow=false;const r=mesh(new THREE.RingGeometry(16,16.6,72),mCoping,CX,.025,CZ);r.rotation.x=-PI/2;r.castShadow=false;}
+{const m=mesh(new THREE.CircleGeometry(18,96),mPad,CX,.015,CZ);m.rotation.x=-PI/2;m.castShadow=false;const r=mesh(new THREE.RingGeometry(18,18.7,96),M({color:0xf5c518,roughness:.5}),CX,.03,CZ);r.rotation.x=-PI/2;r.castShadow=false;const r2=mesh(new THREE.RingGeometry(18.7,19.1,96),mCoping,CX,.025,CZ);r2.rotation.x=-PI/2;r2.castShadow=false;}
 function deckP(x0,x1,z0,z1,h,mat){lsurf(x0,x1,z0,z1,h,.35);lbox(x1-x0,.3,z1-z0,mat||mDeckY,(x0+x1)/2,h-.3,(z0+z1)/2);}
 function post(x,z,h,mat){lpipe([x,0,z],[x,h,z],.17,mat||mBlue,12);mesh(new THREE.CylinderGeometry(.2,.2,.1,10),mRed,CX+x,.05,CZ+z);solids.push({x0:CX+x-.16,x1:CX+x+.16,z0:CZ+z-.16,z1:CZ+z+.16,y0:0,y1:h});}
 function prail(ax,az,bx,bz,y,mode){const mural=mode===1;lpipe([ax,y+1.05,az],[bx,y+1.05,bz],.05,mBlue);lpipe([ax,y+.1,az],[bx,y+.1,bz],.035,mBlue);
