@@ -1019,7 +1019,7 @@ const FORT={wat:new THREE.MeshStandardMaterial({color:0x9bd8f5,transparent:true,
  box(7.4,.3,9.6,wd,-47,6.6,41);for(let z=36.6;z<45.6;z+=1.2)box(7.4,.06,.08,dk,-47,6.88,z);
  {const m=mesh(new THREE.SphereGeometry(1,16,10),gn,-47,7.0,41);m.scale.set(3.1,.7,2.4);
   const roo=(x,z,sc,ry)=>{const g=new THREE.Group();g.position.set(x,7.3,z);g.rotation.y=ry;g.scale.setScalar(sc);scene.add(g);mesh(new THREE.BoxGeometry(.5,1.0,.4),tn,0,.7,0,g).rotation.z=-.25;mesh(new THREE.BoxGeometry(.38,.34,.3),tn,.18,1.3,0,g);mesh(new THREE.BoxGeometry(.14,.1,.2),dk,.4,1.3,0,g);for(const z2 of[-.1,.1])mesh(new THREE.BoxGeometry(.06,.35,.06),tn,.05,1.62,z2,g);mesh(new THREE.BoxGeometry(.7,.14,.14),tn,-.55,.35,0,g).rotation.z=.4;mesh(new THREE.BoxGeometry(.2,.5,.3),tn,.0,.25,0,g);};
-  roo(-48.2,40.6,1.1,.3);roo(-46.6,41.4,1.4,-.2);roo(-47.4,42.4,.8,.5);}
+  roo(-48.6,40.2,1.9,.3);roo(-46.0,41.2,2.5,-.2);roo(-47.6,43.2,1.4,.5);}
  // twin blue slides off the front of the left tower
  for(const x of[-49.2,-47.6]){const Ls=Math.hypot(5.8,H-.25),ang=Math.atan2(H-.25,5.8);const f=mesh(new THREE.BoxGeometry(1.4,.16,Ls),bn,x,(H+.25)/2-.1,47.95);f.rotation.x=ang;
   for(const dx of[-.75,.75]){const w=mesh(new THREE.BoxGeometry(.16,.5,Ls),bn,x+dx,(H+.25)/2+.1,47.95);w.rotation.x=ang;}
@@ -1031,8 +1031,8 @@ const FORT={wat:new THREE.MeshStandardMaterial({color:0x9bd8f5,transparent:true,
  deck(-42,-36,38.5,45.5,H);skirt(-42,-36,45.6,H);for(const[x,z]of[[-41.6,39],[-36.4,39],[-41.6,45],[-36.4,45]]){pipe([x,0,z],[x,9.4,z],.16,rd,10);solids.push({x0:x-.2,x1:x+.2,z0:z-.2,z1:z+.2,y0:0,y1:9});}
  fr(-42,38.5,-36,38.5,H);fr(-42,38.5,-42,40.5,H);fr(-42,42.5,-42,45.5,H);fr(-36,38.5,-36,40.5,H);fr(-36,42.5,-36,45.5,H);
  stairs(-40.2,-38.0,45.5,1,0,H,12);
- box(6,.3,7,sk,-39,6.8,42);for(const x of[-41.9,-36.1])for(let y=4.5;y<6.6;y+=.45)box(.08,.3,6.8,og,x,y,42);for(let y=4.5;y<6.6;y+=.45)box(5.8,.3,.08,og,-39,y,45.4);
- {const g=new THREE.Group();g.position.set(-39,7.1,42);g.rotation.y=PI;g.scale.setScalar(.62);scene.add(g);const sk2=M({color:0x8fb4c2,roughness:.5}),dk2=M({color:0x6a93a6,roughness:.55});
+ box(7.6,.3,7,sk,-39,6.8,42);for(const x of[-41.9,-36.1])for(let y=4.5;y<6.6;y+=.45)box(.08,.3,6.8,og,x,y,42);for(let y=4.5;y<6.6;y+=.45)box(5.8,.3,.08,og,-39,y,45.4);
+ {const g=new THREE.Group();g.position.set(-39,7.1,42);g.rotation.y=PI;g.scale.setScalar(.8);scene.add(g);const sk2=M({color:0x8fb4c2,roughness:.5}),dk2=M({color:0x6a93a6,roughness:.55});
   const part=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,g);
   part(3.4,.8,1.5,sk2,0,.6,0);part(3.2,.35,1.1,dk2,0,1.1,0);for(let i=-3;i<=3;i++)part(.22,.22,.3,dk2,i*.42,1.3,0);
   part(1.8,.55,1.0,sk2,2.5,.5,0);part(1.5,.4,.7,dk2,3.8,.45,0);part(1.0,.28,.4,dk2,4.7,.4,0);part(2.4,.5,.95,sk2,-2.6,1.0,0);part(2.4,.3,.85,sk2,-2.6,.35,0);
@@ -1049,13 +1049,24 @@ const FORT={wat:new THREE.MeshStandardMaterial({color:0x9bd8f5,transparent:true,
  deck(-31,-27,37,45,6.2);skirt(-31,-27,45.1,6.2);fr(-31,37,-27,37,6.2);fr(-27,37,-27,40.6,6.2);fr(-27,42.4,-27,45,6.2);fr(-31,45,-27,45,6.2);fr(-31,37,-31,41.4,6.2);
  stairs(-32.8,-31.0,40.4,-1,H,6.2,10);
  box(7.2,.3,9.6,wd,-30,8.6,41);for(let z=36.6;z<45.6;z+=1.2)box(7.2,.06,.08,dk,-30,8.88,z);
- {const g=new THREE.Group();g.position.set(-30,8.9,41);g.rotation.y=PI/2;scene.add(g);const jm=M({color:0xd8b03a,roughness:.5});
+ {const g=new THREE.Group();g.position.set(-30,8.9,41);g.rotation.y=PI/2;g.scale.setScalar(1.45);scene.add(g);const jm=M({color:0xd8b03a,roughness:.5});
   mesh(new THREE.BoxGeometry(3.0,.7,1.5),jm,0,.55,0,g);mesh(new THREE.BoxGeometry(1.5,.6,1.4),jm,-.2,1.15,0,g);mesh(new THREE.BoxGeometry(1.3,.35,1.0),wd,-.2,1.6,0,g);
   for(const[x,z]of[[-.9,-.8],[-.9,.8],[.9,-.8],[.9,.8]]){mesh(new THREE.CylinderGeometry(.34,.34,.25,12),dk,x,.3,z,g).rotation.x=PI/2;}}
  {const w2=wheel(-26.3-CX,5.9,38.3-CZ,0xe8742f);if(w2.parent){w2.parent.rotation.y=0;w2.parent.scale.setScalar(1.8);}WHEELS.push(w2);pipe([-26.3,5.9,38.3],[-27,5.9,38.3],.1,bl,8);}
  stairs(-31,-28.8,45,1,0,H,12);
  // ---- net bridges between the towers
  for(const[xa,xb]of[[-44,-42],[-36,-33]]){deck(xa,xb,40.5,42.5,H);for(const z of[40.5,42.5]){fr(xa,z,xb,z,H);const L=xb-xa;mesh(new THREE.BoxGeometry(L,.9,.04),net,(xa+xb)/2,H+.55,z);}}
+ // ---- pipe frames, nets, murals (like the photos)
+ {const murTex=ctex(512,128,g=>{g.fillStyle='#f3e18a';g.fillRect(0,0,512,128);g.fillStyle='#e0a14e';g.beginPath();g.moveTo(0,128);g.quadraticCurveTo(120,48,260,100);g.quadraticCurveTo(380,60,512,108);g.lineTo(512,128);g.fill();
+   for(const[x,y]of[[50,66],[140,56],[250,70],[340,60],[440,64]]){g.fillStyle='#6a4426';g.fillRect(x,y,5,42);g.fillStyle='#4f9a3c';g.beginPath();g.arc(x+2,y,22,0,7);g.fill();}g.fillStyle='#e8742f';g.fillRect(0,118,512,10);}),murM=M({map:murTex,roughness:.7,side:THREE.DoubleSide});
+  for(const[xa,xb,z,y]of[[-50,-44,45.2,H],[-42,-36,45.7,H],[-33,-27,45.2,H]])mesh(new THREE.PlaneGeometry(xb-xa,y-.5),murM,(xa+xb)/2,(y+.5)/2+.0,z);mesh(new THREE.PlaneGeometry(4,2.7),murM,-29,4.8,45.2);
+  for(const x of[-50.05,-43.95])mesh(new THREE.PlaneGeometry(8,H-.5),murM,x,(H+.5)/2,41).rotation.y=PI/2;
+  const frame=(x0,x1,z0,z1,y)=>{for(const[a,b]of[[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x1,z1],[x0,z1]],[[x0,z1],[x0,z0]]])pipe([a[0],y,a[1]],[b[0],y,b[1]],.09,bl,8);for(const[x,z]of[[x0,z0],[x1,z0],[x1,z1],[x0,z1]])mesh(new THREE.SphereGeometry(.15,8,6),bl,x,y,z);};
+  const brace=(xa,za,xb,zb,y0,y1)=>pipe([xa,y0,za],[xb,y1,zb],.05,bl,6);
+  frame(-50,-44,37,45,5.4);frame(-50,-44,37,45,6.6);frame(-33,-27,37,45,5.6);frame(-33,-27,37,45,8.6);frame(-33,-27,37,45,7.2);frame(-41.6,-36.4,39,45,6.2);frame(-41.6,-36.4,39,45,9.4);
+  for(const[x0,x1,z0,z1,y0,y1]of[[-50,-44,37,37,H,6.6],[-50,-50,37,45,H,6.6],[-33,-27,37,37,H,8.6],[-27,-27,37,45,H,8.6],[-41.6,-36.4,39,39,H,9.4],[-41.6,-41.6,39,45,H,9.4]]){brace(x0,z0,x1,z1,y0,y1);brace(x0,z0,x1,z1,y1,y0);}
+  for(const[x0,z0,x1,z1,y]of[[-50,37,-44,37,H],[-50,37,-50,45,H],[-33,37,-27,37,H],[-27,37,-27,45,H],[-42,38.5,-36,38.5,H],[-31,37,-27,37,6.2],[-27,37,-27,45,6.2]]){const L=Math.hypot(x1-x0,z1-z0);mesh(new THREE.BoxGeometry(.03,.9,L),net,(x0+x1)/2,y+.55,(z0+z1)/2).rotation.y=Math.atan2(x1-x0,z1-z0)+PI/2-PI/2;}
+ }
  // ---- signs, bowls, directional arrows
  pipe([-35.2,0,47.2],[-35.2,3.4,47.2],.1,wd,8);pipe([-32.6,0,47.2],[-32.6,3.4,47.2],.1,wd,8);sign('WELCOME',3.2,.85,-33.9,2.9,47.3,0,'#7b4b24','#8be0f2');
  {const d=mesh(new THREE.BoxGeometry(.9,.9,.08),yl,-33.9,4.2,47.2);d.rotation.z=PI/4;mesh(new THREE.BoxGeometry(.4,.22,.04),dk,-33.9,4.2,47.25);}
