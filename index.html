@@ -1779,14 +1779,20 @@ function chirp(){if(!SND||!soundOn)return;try{const n=3+Math.floor(Math.random()
 function pumpRumble(){if(!SND||!soundOn)return;try{const t=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(38,t);o.frequency.linearRampToValueAtTime(62,t+1.2);f.type='lowpass';f.frequency.value=260;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(f);f.connect(g);g.connect(SND.master);o.start(t);o.stop(t+1.9);}catch(e){}burst(1.4,'bandpass',800,.18);}
 const near=(x,z,R)=>{const d=Math.hypot(P.x-x,P.z-z);return Math.pow(clamp(1-d/R,0,1),2);};
 // crowd voices: murmur bed, chatter syllables and screams, louder near pools, slides and the wave pool while the park is open
-function voice(f0,f1,dur,vol,vib){if(!SND||!soundOn||vol<.004)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),b1=AC.createBiquadFilter(),b2=AC.createBiquadFilter(),mx=AC.createGain();o.type='sawtooth';
+function voice(f0,f1,dur,vol,vib){if(!SND||!soundOn||vol<.004)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),b1=AC.createBiquadFilter(),b2=AC.createBiquadFilter(),mx=AC.createGain();o.type=vib?'sawtooth':'triangle';
  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.4);o.frequency.exponentialRampToValueAtTime(f0*.9,t+dur);
  if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=7+Math.random()*3;lg.gain.value=f1*.04;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.05);}
  b1.type=b2.type='bandpass';b1.frequency.value=vib?900+Math.random()*300:rnd(400,900);b2.frequency.value=vib?2200+Math.random()*500:rnd(1200,2400);b1.Q.value=b2.Q.value=1;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.05,dur*.3));g.gain.exponentialRampToValueAtTime(.0005,t+dur);
  o.connect(b1);o.connect(b2);b1.connect(mx);b2.connect(mx);mx.gain.value=3;mx.connect(g);g.connect(SND.master);o.start(t);o.stop(t+dur+.05);}catch(e){}}
-const scream=v=>{const f=rnd(520,900);voice(f,f*rnd(1.5,2),rnd(.8,1.6),.9*v,true);};
-function chatter(v){const n=3+Math.floor(Math.random()*5),f=rnd(95,260);for(let i=0;i<n;i++)setTimeout(()=>voice(f*rnd(.9,1.25),f*rnd(1.1,1.4),rnd(.09,.17),.55*v,false),i*rnd(130,210));}
+function initCrowd(){SND.cv=[];SND.cvT=0;const bus=AC.createGain();bus.gain.value=0;bus.connect(SND.master);SND.cbus=bus;
+ for(let i=0;i<18;i++){const o=AC.createOscillator(),g=AC.createGain(),b1=AC.createBiquadFilter(),b2=AC.createBiquadFilter(),m=AC.createGain();o.type='sawtooth';const base=i%3===0?rnd(105,150):i%3===1?rnd(150,215):rnd(215,300);o.frequency.value=base;
+  b1.type=b2.type='bandpass';b1.Q.value=3;b2.Q.value=4;b1.frequency.value=600;b2.frequency.value=1700;g.gain.value=0;m.gain.value=2;
+  o.connect(b1);o.connect(b2);b1.connect(m);b2.connect(m);m.connect(g);g.connect(bus);o.start(AC.currentTime+Math.random());SND.cv.push({o,g,b1,b2,base,sp:Math.random()<.6});}}
+function stepCrowd(dt,cl){if(!SND.cv)initCrowd();SND.cbus.gain.setTargetAtTime(cl*.5,AC.currentTime,.3);SND.cvT-=dt;if(SND.cvT>0)return;SND.cvT=.09;const t=AC.currentTime;
+ for(const v of SND.cv){if(Math.random()<.3){v.sp=Math.random()<.62;const f=v.base*rnd(.8,1.35);v.o.frequency.setTargetAtTime(f,t,.04);v.b1.frequency.setTargetAtTime(rnd(350,900),t,.03);v.b2.frequency.setTargetAtTime(rnd(1100,2500),t,.03);v.g.gain.setTargetAtTime(v.sp?rnd(.08,.2):.005,t,.03);}}}
+const scream=v=>{const k=Math.random();if(k<.35){const f=rnd(1100,1700);voice(f,f*rnd(1.2,1.5),rnd(.6,1.3),.8*v,true);}else if(k<.8){const f=rnd(560,900);voice(f,f*rnd(1.5,2.1),rnd(1,2),.9*v,true);}else{const f=rnd(380,560);voice(f,f*rnd(1.6,2.3),rnd(1.4,2.4),1*v,true);}};
+function chatter(v){const n=3+Math.floor(Math.random()*5),f=rnd(180,330);for(let i=0;i<n;i++)setTimeout(()=>voice(f*rnd(.9,1.15),f*rnd(1.05,1.3),rnd(.08,.14),.3*v,false),i*rnd(130,210));}
 const crowdLevel=()=>{if(!parkOpen)return 0;return clamp(.4+near(37,-29,48)*(S.water.waves?1.2:.5)+near(0,19,36)*.9+near(37,20,34)*.9+near(-47,-20,36)*.9+near(93,-45,36)*.9+near(30,-80,34)+near(87,1,28)*.8+near(CX,CZ,34)*.8+near(0,50,40)*.7,0,1);};
 function updSound(dt){if(!SND)return;const W=S.water;
  const rv=riverNear(P.x,P.z),riv=rv?Math.pow(clamp(1-(rv.d-RIVER.W)/18,0,1),2):0;
@@ -1796,7 +1802,7 @@ function updSound(dt){if(!SND)return;const W=S.water;
  const wp=near(37,-29,40)*S.waveAmp,ph=.32*clamp(P.z,-56,-2)-1.9*S.t,surf=wp*(.35+.45*Math.max(0,Math.sin(ph)));
  let ride=0;if(P.ride){const v=P.ride.v||6;ride=clamp(v/12,.25,1)*.55;SND.ride.f.frequency.setTargetAtTime(800+v*70,AC.currentTime,.1);}
  if(P.swim&&anyOn)water+=.1;
- sv(SND.water,Math.min(.85,water));sv(SND.spray,Math.min(.5,spray));sv(SND.surf,Math.min(.8,surf*1.3));sv(SND.ride,ride);sv(SND.hum,.035);{const cl=crowdLevel();sv(SND.crowd,cl*.9);SND.crowdT-=dt;if(SND.crowdT<0){SND.crowdT=rnd(.5,1.6)/(.3+cl);if(cl>.05)chatter(cl);}SND.screamT-=dt;if(SND.screamT<0){SND.screamT=rnd(1.2,4)/(.3+cl);if(cl>.08)scream(Math.min(1,cl));}}
+ sv(SND.water,Math.min(.85,water));sv(SND.spray,Math.min(.5,spray));sv(SND.surf,Math.min(.8,surf*1.3));sv(SND.ride,ride);sv(SND.hum,.035);{const cl=crowdLevel();sv(SND.crowd,cl*.12);stepCrowd(dt,cl);SND.screamT-=dt;if(SND.screamT<0){SND.screamT=rnd(.5,2.2)/(.3+cl);if(cl>.08){scream(Math.min(1,cl));if(Math.random()<.5)setTimeout(()=>scream(Math.min(1,cl)*.8),rnd(100,400));}}}
  SND.birdT-=dt;if(SND.birdT<0){SND.birdT=rnd(5,13);chirp();}
  const moving=Math.hypot(inp.jx,inp.jy)>.1||['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>inp.keys[k]);
  if(!P.ride&&moving){if(P.swim){SND.strokeT+=dt;if(SND.strokeT>.75){SND.strokeT=0;burst(.4,'lowpass',900,.16);}}
