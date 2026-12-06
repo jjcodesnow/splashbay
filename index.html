@@ -503,7 +503,7 @@ for(let i=0;i<60;i++){const p=makePerson(randWho());CROWD.pop();p.root.scale.set
 function lotWalk(dt){for(const w of LOTW){const r=w.p.root;if(!parkOpen){r.visible=false;continue;}r.visible=true;
   const t=w.pts[w.k],dx=t[0]-w.x,dz=t[1]-w.z,d=Math.hypot(dx,dz);if(d<.4){w.k++;if(w.k>=w.pts.length){
     /* at the entrance: step up to the check-in window like every other guest, go through the gate and walk into the park */
-    if(ARR.length<45){const tg=new THREE.Object3D();tg.position.set(rnd(-28,28),0,rnd(31,40));tg.scale.copy(r.scale);
+    if(ARR.length<70){const tg=new THREE.Object3D();tg.position.set(rnd(-28,28),0,rnd(31,40));tg.scale.copy(r.scale);
      ARR.push({lot:1,p:w.p,tg,pts:[[-6+rnd(-.9,.9),62.6,'win',rnd(1.0,1.6)],[rnd(-1.2,1.2),62,'gate'],[rnd(-1.2,1.2),48]],k:0,x:w.x,z:w.z,sp:w.sp,ph:w.ph});
      const np=POOLP.length?POOLP.pop():(()=>{const q=makePerson(randWho());CROWD.pop();scene.add(q.root);return q;})();np.root.scale.copy(r.scale);np.root.visible=true;w.p=np;
      for(let tr=0;tr<8;tr++){lotSpawn(w);if(Math.hypot(w.x-P.x,w.z-P.z)>28)break;}w.p.root.visible=true;}
@@ -1867,7 +1867,7 @@ function stepRaftNPC(dt){const R=NPCRAFT;
   if(R.t>=FUN.T){R.phase=2;R.s=0;R.v=6;}}}
 const GUESTS=[];const QUEUE=[[],[],[]];const slideFree=[0,0,0];
 const G={busy:.95,target:.95,next:40,tw:3,kid:2,race:12,raft:15,bk:6,big:6};
-function guestPerson(kid){let g=GUESTS.find(g=>!g.on&&g.kid===kid);if(!g){if(GUESTS.length>=200)return null;const p=makePerson(randWho());CROWD.pop();p.root.scale.setScalar(kid?rnd(.58,.7):rnd(.9,1));scene.add(p.root);g={p,kid};GUESTS.push(g);}
+function guestPerson(kid){let g=GUESTS.find(g=>!g.on&&g.kid===kid);if(!g){if(GUESTS.length>=260)return null;const p=makePerson(randWho());CROWD.pop();p.root.scale.setScalar(kid?rnd(.58,.7):rnd(.9,1));scene.add(p.root);g={p,kid};GUESTS.push(g);}
  g.on=true;g.p.root.visible=true;g.p.root.rotation.set(0,0,0);g.p.root.quaternion.set(0,0,0,1);g.t=0;return g;}
 function freeGuestNow(g){setMat(g.p,false);g.on=false;g.p.root.visible=false;const q=QUEUE[g.qi];if(q){const i=q.indexOf(g);if(i>=0)q.splice(i,1);}g.qi=undefined;}
 /* nobody pops out of existence in front of you: a guest who is done keeps walking around the park and is only put away once they are far from you */
@@ -1928,7 +1928,7 @@ function startRide(g,si){g.state='ride';g.si=si;g.s=0;g.v=SLIDES[si].kid?3:4;}
 function stepGuests(dt){
  // how busy the park is drifts over time: quiet, normal, packed
  G.next-=dt;if(G.next<0){G.next=rnd(45,110);G.target=.95;}
- const before=G.busy;G.busy+=(G.target-G.busy)*Math.min(1,dt*.05);const B=parkOpen?Math.min(1.9,G.busy*1.9+.25):0;
+ const before=G.busy;G.busy+=(G.target-G.busy)*Math.min(1,dt*.05);const B=parkOpen?Math.min(2.8,G.busy*2.6+.45):0;
  const lab=G.busy<.3?'quiet':G.busy<.7?'busy':'packed';const el=$('busy');if(el.dataset.l!==lab){el.dataset.l=lab;el.textContent=parkOpen?'Crowd: '+lab:'Crowd: none';if(lab==='packed'&&parkOpen&&S.started)toast("It's getting packed! Lines are forming at the slides.",2600);}
  if(parkOpen&&S.water.slides){
   // big slide tower: guests climb the stairs and line up for the three slides
